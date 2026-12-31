@@ -1,0 +1,12 @@
+{"id": "r01", "question": "How do I stop FDS from writing so many Smokeview frames?", "must": ["NFRAMES|DT_SLCF|DT_PL3D|DT_BNDF"]}
+{"id": "r02", "question": "Can FDS be run faster by using more OpenMP threads instead of more meshes?", "must": ["(?i)MPI"]}
+{"id": "r03", "question": "How do I make a bed burn in FDS when I only know its peak heat release rate?", "must": ["HRRPUA"]}
+{"id": "r04", "question": "Which line gives the soot yield?", "must": ["REAC", "SOOT_YIELD"]}
+{"id": "r05", "question": "How do I model a sprinkler that activates at 68 C?", "must": ["ACTIVATION_TEMPERATURE", "PROP"]}
+{"id": "r06", "question": "What does numerical instability mean and what can I check first?", "must": ["(?i)mesh|cell|time step|CFL|velocity"]}
+{"id": "r07", "question": "How do I get the heat flux at a point on a wall?", "must": ["DEVC", "GAUGE HEAT FLUX|RADIATIVE HEAT FLUX|HEAT FLUX", "IOR"]}
+{"id": "r08", "question": "What is D* and how is it used to choose the cell size?", "must": ["(?i)D\\*|characteristic", "(?i)cell|\u03b4x|dx"]}
+{"id": "r09", "question": "How do I give a wall two layers, plasterboard and insulation?", "must": ["MATL_ID\\s*\\(\\s*(?:1:2|2)\\s*,\\s*1\\s*\\)|MATL_ID\\s*(?:\\(1:2\\))?\\s*=\\s*'[^']+'\\s*,\\s*'", "THICKNESS"]}
+{"id": "r10", "question": "How do I leave a gap that opens after 60 s?", "must": ["DEVC", "SETPOINT"]}
+{"id": "r11", "question": "Why does my fire go out in a closed room?", "must": ["(?i)oxygen", "(?is)^(?!.*(?:fuel-controlled|fuel has been consumed))"]}
+{"id": "r12", "question": "How do I model a forest fire on real terrain?", "must": ["(?i)level.?set|LEVEL_SET_MODE|vegetation|qgis2fds|GEOM"]}

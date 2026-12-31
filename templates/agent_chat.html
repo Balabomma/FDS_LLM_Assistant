@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Assistant — FDS LLM Assistant{% endblock %}
+
+{% block head %}<link rel="stylesheet" href="/static/css/agent_chat.css">{% endblock %}
+
+{% block content %}
+<div class="agent-page">
+  <header class="agent-head">
+    <h1 class="h5 mb-0"><i class="bi bi-chat-left-text"></i> Assistant</h1>
+    <span class="agent-case" id="agentCase"></span>
+    <label class="agent-model ms-auto" for="agentModel">Model
+      <select class="form-select form-select-sm" id="agentModel" title="Which language model answers"></select>
+    </label>
+    <button class="btn btn-sm btn-outline-secondary" id="agentNew" type="button">New conversation</button>
+  </header>
+  <div class="agent-log" id="agentLog" role="log" aria-live="polite" tabindex="0">
+    <div class="agent-hint" id="agentHint">
+      <p>Ask about the results of the loaded case, about FDS itself, or for an input file.</p>
+      <div id="agentExamples">
+        <button type="button" class="btn btn-sm btn-outline-info">What was the peak HRR and when did it occur?</button>
+        <button type="button" class="btn btn-sm btn-outline-info">Which thermocouple in this case is hottest?</button>
+        <button type="button" class="btn btn-sm btn-outline-info">What does DT_DEVC do?</button>
+      </div>
+    </div>
+  </div>
+  <p class="agent-file d-none" id="agentFileNote"></p>
+  <form class="agent-form" id="agentForm">
+    <label class="visually-hidden" for="agentInput">Question</label>
+    <textarea id="agentInput" class="form-control" rows="2" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" placeholder="Enter sends, Shift+Enter starts a new line" autofocus></textarea>
+    <input type="file" id="agentFile" accept=".fds,.txt,.data" hidden>
+    <button class="btn btn-outline-secondary" id="agentAttach" type="button" title="Attach an FDS input file"><i class="bi bi-paperclip"></i> .fds</button>
+    <button class="btn btn-danger" id="agentSend" type="submit">Send</button>
+    <button class="btn btn-outline-secondary d-none" id="agentStop" type="button">Stop</button>
+  </form>
+  <p class="agent-note">Runs on this computer. Numbers are checked against tool results, but answers can be wrong: check them before use.
+    A passing FDS check covers syntax and set-up, not physical validity.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/agent_chat.js"></script>{% endblock %}

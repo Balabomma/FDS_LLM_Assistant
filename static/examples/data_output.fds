@@ -1,0 +1,46 @@
+&HEAD CHID='data_output', TITLE='Devices and slices in a room fire' /
+
+&MESH ID='Mesh', IJK=60,48,30, XB=0.0,6.0,-0.6,4.2,0.0,3.0 /
+
+&TIME T_END=120. /
+&MISC TMPA=20. /
+&DUMP DT_DEVC=1., DT_SLCF=1. /
+
+&REAC FUEL='PROPANE', SOOT_YIELD=0.02 /
+
+&SURF ID='Burner', HRRPUA=600., TAU_Q=-30., COLOR='RED' /
+
+&OBST ID='Wall west',  XB=0.0,0.2,-0.2,3.8,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Wall east',  XB=4.6,4.8,-0.2,3.8,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Wall south', XB=0.2,4.6,-0.2,0.0,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Wall north', XB=0.2,4.6,3.6,3.8,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Ceiling',    XB=0.0,4.8,-0.2,3.8,2.6,2.8, SURF_ID='INERT', COLOR='GRAY 70', TRANSPARENCY=0.3 /
+&HOLE ID='Door', XB=4.59,4.81,1.4,2.4,0.0,2.0 /
+&VENT ID='Fire', XB=1.0,2.0,1.4,2.4,0.0,0.0, SURF_ID='Burner' /
+
+&VENT MB='XMAX', SURF_ID='OPEN' /
+&VENT MB='YMIN', SURF_ID='OPEN' /
+&VENT MB='YMAX', SURF_ID='OPEN' /
+&VENT MB='ZMAX', SURF_ID='OPEN' /
+
+Gas temperatures in the door opening, at the centres of cells, from 0.35 m to 1.95 m above the floor.
+&DEVC ID='Door TC 0.35', XYZ=4.75,1.95,0.35, QUANTITY='THERMOCOUPLE' /
+&DEVC ID='Door TC 1.15', XYZ=4.75,1.95,1.15, QUANTITY='THERMOCOUPLE' /
+&DEVC ID='Door TC 1.95', XYZ=4.75,1.95,1.95, QUANTITY='THERMOCOUPLE' /
+
+Ceiling above the fire. The ceiling is INERT, so its temperature stays at ambient: see the example with a layered wall.
+&DEVC ID='Ceiling temperature', XYZ=1.55,1.95,2.6, QUANTITY='WALL TEMPERATURE', IOR=-3 /
+&DEVC ID='Ceiling heat flux',   XYZ=1.55,1.95,2.6, QUANTITY='GAUGE HEAT FLUX', IOR=-3 /
+
+&PROP ID='Smoke detector', QUANTITY='CHAMBER OBSCURATION', LENGTH=1.8, ACTIVATION_OBSCURATION=3.24 /
+&DEVC ID='Detector', XYZ=3.95,0.45,2.55, PROP_ID='Smoke detector' /
+
+Height of the smoke layer in the room, away from the plume.
+&DEVC ID='Layer height', XB=3.95,3.95,3.15,3.15,0.0,2.6, QUANTITY='LAYER HEIGHT' /
+
+&SLCF PBY=1.9, QUANTITY='TEMPERATURE', VECTOR=.TRUE. /
+&SLCF PBZ=1.7, QUANTITY='VISIBILITY', CELL_CENTERED=.TRUE. /
+&SLCF PBX=4.7, QUANTITY='VELOCITY' /
+&BNDF QUANTITY='GAUGE HEAT FLUX' /
+
+&TAIL /

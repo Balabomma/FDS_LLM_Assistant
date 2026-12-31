@@ -1,0 +1,8 @@
+{"id": "s01", "question": "How do I run a Smokeview script from the command line?", "must": ["-runscript"]}
+{"id": "s02", "question": "What file extension does a Smokeview script file have?", "must": ["(?i)\\bssf\\b"]}
+{"id": "s03", "question": "Which utility that comes with Smokeview compares two FDS cases?", "must": ["(?i)smokediff"]}
+{"id": "s04", "question": "Which utility that comes with Smokeview reduces the size of FDS output files?", "must": ["(?i)smokezip"]}
+{"id": "s05", "question": "The geometry is complicated and I cannot see inside it in Smokeview. What can I do?", "must": ["(?i)clip|outline"]}
+{"id": "s06", "question": "Which Smokeview script keyword loads slice files?", "must": ["LOADSLICE|LOADSLCF"]}
+{"id": "s07", "question": "In a Smokeview script, which command sets the time of the scene before an image is rendered?", "must": ["SETTIMEVAL"]}
+{"id": "s08", "question": "In which file does Smokeview keep its settings such as colours and data bounds?", "must": ["(?i)\\.ini\\b"]}

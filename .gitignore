@@ -1,0 +1,152 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Flask stuff
+instance/
+.webassets-cache
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# Environment variables
+.env
+.env.local
+.flaskenv
+
+# IDE - VSCode
+.vscode/
+*.code-workspace
+
+# IDE - PyCharm
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads
+uploads/
+temp/
+
+
+# ── Project leftovers (not used by the running app) ──
+_removed_learn/
+_removed_evac/
+_check.txt
+static/js/app.js
+
+# ── FDS case data and fdsreader caches (never commit simulation output) ──
+*.pickle
+*.smv
+*.sf
+*.bf
+*.s3d
+*.s3dd
+*.q
+*.prt5
+*.iso
+*.restart
+*.out
+
+# ── Editors / OS / tools ──
+desktop.ini
+*.swp
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# ── FDS agent: local settings, index, lecture copy, scratch, plots, logs ──
+config.toml
+agent_data/
+
+# Questions about unpublished cases
+eval/*_local.jsonl
+
+# Private working notes
+FDS_Agent_Prompt.md
+PHASE0_REPORT.md
+
+# Documents that do not belong in the repository: manuals, papers, slides, recordings and archives stay on your own disk.
+# (The pictures of the README in docs/images/ are kept.)
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.zip
+*.7z
+*.mp4
+*.mkv
+*.wav
+*.mp3
+*_backup.*
+*.bak
+*.tmp
+notes/
+drafts/
+
+# The assistant's long readme stays on this computer
+README_AGENT.md

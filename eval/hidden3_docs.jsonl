@@ -1,0 +1,10 @@
+{"id": "u81", "question": "How do I make a window break open when the gas next to it reaches 300 C?", "must": ["DEVC", "HOLE|OBST", "SETPOINT"]}
+{"id": "u82", "question": "How can I see the temperature on the surface of a wall in Smokeview?", "must": ["BNDF", "WALL TEMPERATURE"]}
+{"id": "u83", "question": "How do I make my mesh cells smaller only near the floor?", "must": ["TRNZ|MESH", "TRNZ|MULT|MESH"]}
+{"id": "u84", "question": "How can I continue a run that was interrupted?", "must": ["RESTART"]}
+{"id": "u85", "question": "What do I use to let the wind blow over my building at 5 m/s?", "must": ["WIND", "SPEED"]}
+{"id": "u86", "question": "How do I turn off the fire and compute only the air flow?", "must": ["(?i)HRRPUA|isothermal|SIMULATION_MODE|STRATIFICATION|no (fire|SURF)|REAC|remove|omit"]}
+{"id": "u87", "question": "How do I give the smoke layer height as an output?", "must": ["DEVC", "LAYER HEIGHT"]}
+{"id": "u88", "question": "How do I set the humidity of the air?", "must": ["HUMIDITY", "MISC"]}
+{"id": "u89", "question": "How do I define a wall material whose conductivity changes with temperature?", "must": ["CONDUCTIVITY_RAMP|RAMP", "MATL"]}
+{"id": "u90", "question": "How can I take the total heat release rate over time from the results?", "must": ["_hrr\\.csv|HRR"]}

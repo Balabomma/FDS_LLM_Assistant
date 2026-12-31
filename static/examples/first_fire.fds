@@ -1,0 +1,29 @@
+&HEAD CHID='first_fire', TITLE='Room fire with a door: a 600 kW burner in a 4.8 m x 3.6 m room' /
+
+Cells of 0.1 m. The mesh reaches 1.2 m beyond the door so that the flow through it is not set by the open boundary.
+&MESH ID='Mesh', IJK=60,48,30, XB=0.0,6.0,-0.6,4.2,0.0,3.0 /
+
+&TIME T_END=120. /
+&MISC TMPA=20. /
+
+&REAC FUEL='PROPANE', SOOT_YIELD=0.02 /
+
+&SURF ID='Burner', HRRPUA=600., TAU_Q=-30., COLOR='RED' /
+
+Walls and ceiling, two cells thick. The floor is the lower mesh boundary.
+&OBST ID='Wall west',  XB=0.0,0.2,-0.2,3.8,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Wall east',  XB=4.6,4.8,-0.2,3.8,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Wall south', XB=0.2,4.6,-0.2,0.0,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Wall north', XB=0.2,4.6,3.6,3.8,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Ceiling',    XB=0.0,4.8,-0.2,3.8,2.6,2.8, SURF_ID='INERT', COLOR='GRAY 70', TRANSPARENCY=0.3 /
+
+&HOLE ID='Door', XB=4.59,4.81,1.4,2.4,0.0,2.0 /
+
+&VENT ID='Fire', XB=1.0,2.0,1.4,2.4,0.0,0.0, SURF_ID='Burner' /
+
+&VENT MB='XMAX', SURF_ID='OPEN' /
+&VENT MB='YMIN', SURF_ID='OPEN' /
+&VENT MB='YMAX', SURF_ID='OPEN' /
+&VENT MB='ZMAX', SURF_ID='OPEN' /
+
+&TAIL /

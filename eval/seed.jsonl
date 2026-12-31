@@ -1,0 +1,10 @@
+{"question": "How do I stop a calculation and restart it later?", "gold": ["5.6 Stopping and Restarting"]}
+{"question": "How can I make the heat release rate of a burner grow over time?", "gold": ["9.1 Basics", "9.2 Specified Heat Release Rate", "11.1 Time-Dependent Functions"]}
+{"question": "What is the CFL constraint and how does it limit the time step?", "gold": ["Courant-Friedrichs-Lewy (CFL) Constraint", "6.2.2 Controlling the Time Step", "Time Step and Stability"]}
+{"question": "What are the rules for aligning neighbouring meshes?", "gold": ["6.3.4 Mesh Alignment"]}
+{"question": "How do I model leakage from a sealed compartment?", "gold": ["10.3.2 Leaks"]}
+{"question": "How do I make a solid obstruction disappear once its fuel is consumed?", "gold": ["9.3.9 Solid Fuels that can Burn Away"]}
+{"question": "How can I use cone calorimeter data to set the burning rate at a different heat flux?", "gold": ["9.2.4 Scaling Pyrolysis"]}
+{"question": "How do I specify the wind speed and direction?", "gold": ["16.1 Wind Method 1"]}
+{"question": "Which parameter sets how often device output is written?", "gold": ["22.1 ", "23.9 DUMP"]}
+{"question": "How do I set the fraction of the heat release rate emitted as thermal radiation?", "gold": ["14.1 Basic Radiation Parameters", "14.1.2 Radiation Option 2", "14.1.3 Radiation Option 3"]}

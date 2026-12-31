@@ -1,0 +1,74 @@
+# `python -m fds_agent.config --create` writes config.toml from this file with the FDS found on your computer;
+# or copy it to config.toml and edit. Use single quotes for Windows paths. ~ is your home folder.
+# Relative folders are resolved against the folder holding this file.
+
+fds_command = ['C:\Program Files\firemodels\FDS6\bin\mpi\mpiexec.exe', '-localonly', '-n', '1', 'C:\Program Files\firemodels\FDS6\bin\fds.exe']
+fdsinit_path = 'C:\Program Files\firemodels\FDS6\bin\fdsinit.bat'
+# Linux and macOS, with your installation folder (macOS: often /Applications/FDS/FDS6); leave out fdsinit_path if fds runs without it:
+# fds_command = ['mpiexec', '-n', '1', 'fds']
+# fdsinit_path = '~/FDS/FDS6/bin/FDS6VARS.sh'
+fds_doc_version = "6.11.0"
+fds_source_dir = 'C:\fds-source'      # FDS source of the same version: LaTeX manuals and example inputs
+fds_pdf_dir = 'C:\Program Files\firemodels\FDS6\Documentation\Guides_and_Release_Notes'  # page numbers only
+# Optional: User's Guides of other FDS releases, one folder per release tag with FDS_User_Guide.tex in it
+# fds_versions_dir = 'agent_data/sources/fds_versions'
+# Optional (CC BY-SA 4.0): git clone https://github.com/FireDynamics/LectureFireSimulation
+lecture_dir = 'agent_data/sources/LectureFireSimulation'
+lecture_fds_version = "6.7.5"
+
+# Optional: your TGA and cone calorimeter files (.csv, .txt, .tsv, .dat)
+lab_data_dir = 'agent_data/lab_data'
+
+# Optional: folders with your own FDS cases, to open and debug in the input editor (only read)
+case_dirs = []
+
+# Optional: your own teaching material and simulations for the search index: folders, files or patterns (.pdf, .txt, .md,
+# .srt, .vtt, .fds, and .pdf and .fds in .zip). A finished run beside an input adds its device results. Only read, and kept
+# in index_dir on this computer. After a change: python -m fds_agent.ingest
+own_material = []
+
+scratch_dir = 'agent_data/scratch'
+plots_dir = 'agent_data/plots'
+index_dir = 'agent_data/index'
+log_dir = 'agent_data/logs'
+
+chat_model = "qwen3-coder:30b"
+fallback_model = "qwen3:8b"
+# auto: the assistant looks at this computer. A GPU that holds chat_model: as set here. A smaller GPU, or none: see
+# `prefer`. "gpu": always as set here (Ollama puts what does not fit on the CPU). "cpu": on the CPU, also if there is a
+# GPU (for example while it is busy).
+# "none": no language model at all, for a basic computer: the assistant then answers with passages of the guides, FDS's
+# own messages and the program's checks. The same happens by itself when Ollama is not running or the memory is too small.
+compute = "auto"
+# On a computer whose GPU does not hold chat_model. "quality": chat_model all the same, with the same settings, partly or
+# wholly on the CPU, wherever the memory holds it (about 27 GB of GPU and main memory together for qwen3-coder:30b): the
+# answers are as good as on a large GPU and take minutes. "speed": the light model with a smaller context, which is
+# quicker and makes clearly more mistakes. With too little memory for chat_model the light model is used either way.
+prefer = "quality"
+# Think first: before an answer or an input file the model works the request out in notes of its own (what is asked,
+# which record carries each thing, which values must stand), then answers with them at hand. One more model call.
+# "auto" follows what was measured on 313 questions (28 December 2026): notes help a small model (file below 10 GB)
+# to write an input file that FDS accepts (qwen3:8b: 22 refused files against 30), they make its answers about the
+# guides worse (27 misses against 20), and they make qwen3-coder:30b worse at both (306 correct against 313).
+# So with "auto" only a small model makes notes, and only before an input file. "always" and "never" set it by hand.
+reasoning = "auto"
+# An input file that FDS still refuses after the corrections is drafted afresh, this many drafts in all; the first
+# that FDS accepts is kept. Costs time only when a file fails.
+attempts = 3
+# light_model = "qwen3:8b"          # default: fallback_model
+# light_num_ctx = 16384
+# Optional: a vision model that reads the room names on a scanned floor plan or a photograph of one (Floor plan page,
+# Import). Walls, doors and windows are always measured by the program, never placed by this model. Off if not set.
+# Needs "ollama pull qwen2.5vl:7b" (about 6 GB); a scan then takes one to several minutes longer to import.
+# vision_model = "qwen2.5vl:7b"
+embed_model = "nomic-embed-text"
+num_ctx = 32768
+temperature = 0.2
+keep_alive = "30m"
+
+max_tool_steps = 8
+max_fix_iterations = 3
+check_timeout_s = 120
+max_cells_check = 2000000
+tool_output_max_bytes = 2000
+top_k = 5

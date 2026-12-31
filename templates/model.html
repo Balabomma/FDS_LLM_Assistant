@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+{% block title %}Model — FDS LLM Assistant{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/model.css">{% endblock %}
+
+{% block content %}
+<div class="mo-page" id="moPage">
+  <div class="mo-bar" role="toolbar" aria-label="Model">
+    <input type="file" id="moFile" accept=".fds,.txt,.data" hidden>
+    <input type="file" id="moDraw" accept=".dxf,.ifc" hidden>
+    <div class="dropdown">
+      <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="bi bi-folder2-open"></i> File</button>
+      <ul class="dropdown-menu">
+        <li><button class="dropdown-item" type="button" data-act="new">New model</button></li>
+        <li><button class="dropdown-item" type="button" data-act="open">Open an .fds file…</button></li>
+        <li><button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#moCases">FDS verification and validation cases…</button></li>
+        <li><button class="dropdown-item" type="button" data-act="import" title="Outlines of a 2-D drawing (text DXF) or the walls, slabs and openings of a building model (IFC) become obstructions and holes">Import a drawing (DXF) or a BIM model (IFC)…</button></li>
+        <li><button class="dropdown-item" type="button" data-act="save">Save as .fds</button></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><h6 class="dropdown-header">Examples</h6></li>
+        <li><button class="dropdown-item" type="button" data-example="first_fire">Room fire with a door</button></li>
+        <li><button class="dropdown-item" type="button" data-example="data_output">Devices and slices</button></li>
+        <li><button class="dropdown-item" type="button" data-example="layered_wall">Materials and a layered wall</button></li>
+        <li><button class="dropdown-item" type="button" data-example="protection">Sprinkler, detector and controls</button></li>
+      </ul>
+    </div>
+    <div class="dropdown">
+      <button class="btn btn-sm btn-danger dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="bi bi-plus-lg"></i> New</button>
+      <ul class="dropdown-menu mo-new">
+        <li><button class="dropdown-item" type="button" data-new="mesh">Mesh…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="refine">Refined mesh region…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="obst">Obstruction</button></li>
+        <li><button class="dropdown-item" type="button" data-new="hole">Hole</button></li>
+        <li><button class="dropdown-item" type="button" data-new="vent">Vent</button></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><h6 class="dropdown-header">Curved and free shapes (GEOM)</h6></li>
+        <li><button class="dropdown-item" type="button" data-new="sphere">Sphere…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="cylinder">Cylinder…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="outline">Extruded outline…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="move">Turn, shift or scale a shape (MOVE)…</button></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><button class="dropdown-item" type="button" data-new="fire">Burner fire…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="reac">Reaction…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="surf">Surface…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="matl">Material</button></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><button class="dropdown-item" type="button" data-new="devc">Device…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="ctrl">Activation control…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="slcf">Slice…</button></li>
+        <li><button class="dropdown-item" type="button" data-new="bndf">Boundary quantity</button></li>
+      </ul>
+    </div>
+    <div class="btn-group btn-group-sm" role="group" aria-label="History">
+      <button class="btn btn-outline-secondary" type="button" data-act="undo" title="Undo (Ctrl+Z)"><i class="bi bi-arrow-counterclockwise"></i></button>
+      <button class="btn btn-outline-secondary" type="button" data-act="redo" title="Redo (Ctrl+Y)"><i class="bi bi-arrow-clockwise"></i></button>
+    </div>
+    <div class="btn-group btn-group-sm" role="group" aria-label="View">
+      <button class="btn btn-outline-secondary" type="button" data-view="iso" title="Reset the view">3D</button>
+      <button class="btn btn-outline-secondary" type="button" data-view="top">Top</button>
+      <button class="btn btn-outline-secondary" type="button" data-view="front">Front</button>
+      <button class="btn btn-outline-secondary" type="button" data-view="right">Side</button>
+      <button class="btn btn-outline-secondary" type="button" data-act="zoomin" title="Zoom in (key +). The mouse wheel zooms towards the pointer"><i class="bi bi-zoom-in"></i></button>
+      <button class="btn btn-outline-secondary" type="button" data-act="zoomout" title="Zoom out (key -)"><i class="bi bi-zoom-out"></i></button>
+      <button class="btn btn-outline-secondary" type="button" data-act="fit" title="Fit the whole model in the view, keeping the direction of view (key F)">Fit</button>
+      <button class="btn btn-outline-secondary" type="button" data-act="fitsel" title="Zoom to the selected record (key S)">Selected</button>
+      <button class="btn btn-outline-secondary" type="button" data-act="ortho" title="Parallel or perspective projection">Ortho</button>
+      <button class="btn btn-outline-secondary" type="button" data-act="walk" title="Walk through the model: W A S D, mouse to look, Esc to leave">Walk</button>
+    </div>
+    <div class="dropdown">
+      <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">Show</button>
+      <div class="dropdown-menu mo-show">
+        <label><input type="checkbox" data-layer="meshes" checked> Mesh outlines</label>
+        <label><input type="checkbox" data-layer="grid"> Cells</label>
+        <label title="Colours every mesh by its cell size: level 1 is the finest"><input type="checkbox" id="moLevels"> Mesh levels (fine to coarse)</label>
+        <label><input type="checkbox" data-layer="obsts" checked> Obstructions</label>
+        <label><input type="checkbox" data-layer="vents" checked> Vents</label>
+        <label><input type="checkbox" id="moOpen"> Open boundaries</label>
+        <label><input type="checkbox" data-layer="holes" checked> Holes</label>
+        <label><input type="checkbox" data-layer="devcs" checked> Devices</label>
+        <label><input type="checkbox" data-layer="fires" checked> Fires</label>
+        <label><input type="checkbox" data-layer="slices" checked> Slices</label>
+        <label><input type="checkbox" data-layer="geoms" checked> GEOM</label>
+        <label><input type="checkbox" data-layer="hvacs" checked> HVAC</label>
+        <label><input type="checkbox" data-layer="zones"> Zones</label>
+        <label><input type="checkbox" data-layer="inits"> Initial regions</label>
+      </div>
+    </div>
+    <label class="mo-inline" title="How the objects are coloured in the 3-D view. The legend in the view shows which colour stands for what; click a swatch there to give a surface its own colour">Colours
+      <select class="form-select form-select-sm" id="moColour">
+        <option value="surface">by surface</option>
+        <option value="fds">as FDS and Smokeview show them</option>
+        <option value="kind">by kind of object</option>
+        <option value="material">by material of the first layer</option>
+      </select>
+    </label>
+    <div class="btn-group btn-group-sm" role="group" aria-label="See-through">
+      <button class="btn btn-outline-secondary" type="button" data-act="see" id="moSee" title="Make the obstructions see-through, to look inside rooms. It changes only this view; TRANSPARENCY on an object changes what Smokeview shows"><i class="bi bi-eye"></i> See-through</button>
+      <label class="btn btn-outline-secondary mo-range" title="How solid the obstructions are drawn"><input type="range" id="moOpacity" min="5" max="100" value="100" aria-label="Opacity of the obstructions"></label>
+    </div>
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-act="max" id="moMax" title="Give the whole page to the 3-D view, and back"><i class="bi bi-arrows-fullscreen"></i></button>
+    <span class="mo-name" id="moName"></span>
+    <button class="btn btn-sm btn-outline-secondary ms-auto" type="button" data-act="checks" title="Checks of the layout, the fire and the parameters, without the language model"><i class="bi bi-list-check"></i> Model checks</button>
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-act="fds" title="FDS reads the input and stops before the simulation"><i class="bi bi-check2-circle"></i> Check with FDS</button>
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-act="run" title="Run the whole simulation on this computer; you confirm first"><i class="bi bi-play-fill"></i> Run</button>
+    <button class="btn btn-sm btn-outline-danger" type="button" data-act="results" title="The runs and their output: progress, heat release rate, device curves and the viewers"><i class="bi bi-graph-up"></i> Results</button>
+  </div>
+  <div class="mo-split" data-split="tree" role="separator" aria-orientation="vertical" title="Drag to resize; double-click to reset"></div>
+  <div class="mo-split" data-split="props" role="separator" aria-orientation="vertical" title="Drag to resize; double-click to reset"></div>
+  <div class="mo-split" data-split="bottom" role="separator" aria-orientation="horizontal" title="Drag to resize; double-click to reset"></div>
+
+  <aside class="mo-tree" aria-label="Objects">
+    <input class="form-control form-control-sm" id="moFind" type="search" placeholder="Find by name or text" aria-label="Find">
+    <div id="moTree" role="tree"></div>
+  </aside>
+
+  <section class="mo-view" id="moView" aria-label="3D view">
+    <div class="mo-empty" id="moEmpty">Open an .fds file, choose an example under <b>File</b>, or start with <b>New ▸ Mesh</b>.</div>
+    <div class="mo-plot-large d-none" id="moPlot" aria-label="Enlarged plot"></div>
+    <div class="mo-legend d-none" id="moLegend" aria-label="Colours"></div>
+    <div class="mo-legend mo-levelkey d-none" id="moLevelKey" aria-label="Mesh levels"></div>
+    <div class="mo-hud d-none" id="moHud"><span id="moHud-status">Click a floor or an object to stand there. W A S D to walk, Esc to leave.</span></div>
+  </section>
+
+  <aside class="mo-props" aria-label="Properties">
+    <div class="mo-props-head" id="moPropsHead">Nothing selected</div>
+    <form id="moProps" autocomplete="off"></form>
+  </aside>
+
+  <section class="mo-bottom" aria-label="Records, checks and assistant">
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" type="button" data-tab="records">Record view</button></li>
+      <li class="nav-item"><button class="nav-link" type="button" data-tab="checks">Checks <span class="badge text-bg-secondary" id="moCount"></span></button></li>
+      <li class="nav-item"><button class="nav-link" type="button" data-tab="mesh" title="Cells, hybrid meshes and how they meet">Mesh</button></li>
+      <li class="nav-item"><button class="nav-link" type="button" data-tab="layers" title="What every surface is made of: its layers, their materials and what lies behind">Layers</button></li>
+      <li class="nav-item"><button class="nav-link" type="button" data-tab="scen" title="Copies of this model in which a few named parameters differ">Scenarios</button></li>
+      <li class="nav-item"><button class="nav-link" type="button" data-tab="results">Results</button></li>
+      <li class="nav-item"><button class="nav-link" type="button" data-tab="assistant">Assistant</button></li>
+    </ul>
+    <div class="mo-tab" data-pane="records">
+      <pre class="mo-lines" id="moLines" aria-hidden="true"></pre>
+      <textarea id="moText" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="FDS input" data-gramm="false"></textarea>
+    </div>
+    <div class="mo-tab d-none" data-pane="checks"><div id="moChecks" class="mo-list"></div></div>
+    <div class="mo-tab d-none" data-pane="mesh"><div id="moMesh" class="mo-mesh"></div><div id="moMeshMap" class="mo-mesh mo-meshmap"></div></div>
+    <div class="mo-tab d-none" data-pane="layers"><div id="moLayers" class="mo-list mo-layersview"></div></div>
+    <div class="mo-tab d-none" data-pane="scen">
+      <div id="moScen" class="mo-list mo-scen">
+        <div id="moScenForm"></div>
+        <div id="moScenAll" class="mo-tools d-none">
+          <button class="btn btn-sm btn-danger" type="button" id="moScenMake" title="Write the copies and run the model checks on each">Make the copies</button>
+          <button class="btn btn-sm btn-outline-secondary" type="button" id="moScenCheck" title="FDS reads each copy and stops before the simulation">Check all with FDS</button>
+          <button class="btn btn-sm btn-outline-secondary" type="button" id="moScenSave">Save all as .fds</button>
+          <button class="btn btn-sm btn-outline-secondary" type="button" id="moScenRun" title="Full runs, one after another; you confirm first">Run all…</button>
+          <button class="btn btn-sm btn-outline-secondary" type="button" id="moScenCompare" title="Lay the curves of the base run and of the scenarios over each other">Compare the runs</button>
+          <select class="form-select form-select-sm mo-scen-col" id="moScenCol" aria-label="Column of the heat release file"><option>HRR</option></select>
+        </div>
+        <div id="moScenNote" class="mo-hint"></div>
+        <div id="moScenConfirm" class="mo-hint"></div>
+        <div id="moScenList"></div>
+        <div id="moScenPlot"></div>
+      </div>
+    </div>
+    <div class="mo-tab d-none" data-pane="results">
+      <div id="moResults" class="mo-res">
+        <div class="mo-res-head">
+          <select class="form-select form-select-sm" id="moResCase" aria-label="Run or case"></select>
+          <button class="btn btn-sm btn-outline-secondary" type="button" id="moResRefresh" title="Read the output files again"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+          <form id="moResOpen" class="mo-res-open">
+            <input class="form-control form-control-sm" id="moResPath" placeholder="Folder or .smv file of another case" aria-label="Folder or .smv file of another case">
+            <button class="btn btn-sm btn-outline-secondary" type="submit">Open</button>
+          </form>
+          <a class="btn btn-sm btn-outline-secondary" href="/runs">All runs</a>
+        </div>
+        <div id="moResRun" class="mo-res-run"></div>
+        <div id="moResNote" class="mo-hint"></div>
+        <p id="moResEmpty" class="mo-hint">No results are open. Start the model with <strong>Run</strong>, choose a run above, or give the folder of a finished case. The curves of the heat release rate and of the devices are shown here; slices, boundaries and smoke open in their own viewers.</p>
+        <div id="moResBody" class="mo-res-body d-none">
+          <div class="mo-res-side">
+            <div id="moResInfo"></div>
+            <div id="moResLinks" class="mo-tools"></div>
+            <div id="moResAsk" class="mo-tools"></div>
+          </div>
+          <div class="mo-res-plot" id="moResHrr"></div>
+          <div class="mo-res-devices">
+            <input class="form-control form-control-sm" id="moResFilter" placeholder="Find a device" aria-label="Find a device">
+            <div id="moResList" class="mo-res-list"></div>
+          </div>
+          <div class="mo-res-plot" id="moResDevc"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mo-tab d-none" data-pane="assistant">
+      <div id="moLog" class="mo-log" aria-live="polite"></div>
+      <form id="moAsk" class="mo-ask">
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-outline-secondary" type="button" data-ask="check">Check this model</button>
+          <button class="btn btn-outline-secondary" type="button" data-ask="repair">Repair it</button>
+          <button class="btn btn-outline-secondary" type="button" data-ask="selection">Explain the selection</button>
+        </div>
+        <input class="form-control form-control-sm" id="moQuestion" placeholder="Ask about this model, or about FDS" aria-label="Question">
+        <button class="btn btn-sm btn-danger" type="submit" id="moSend">Ask</button>
+        <button class="btn btn-sm btn-outline-secondary d-none" type="button" id="moStop">Stop</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="modal fade" id="moDialog" tabindex="-1" aria-labelledby="moDialogTitle" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content" id="moDialogForm" autocomplete="off">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="moDialogTitle"></h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="moDialogBody"></div>
+      <div class="modal-footer">
+        <pre class="mo-preview" id="moDialogPreview"></pre>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-sm btn-danger">Add to the model</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="moImport" tabindex="-1" aria-labelledby="moImportTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <form class="modal-content" id="moImportForm" autocomplete="off">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="moImportTitle">Import</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="moImportBody"></div>
+      <div class="modal-footer">
+        <pre class="mo-preview" id="moImportPreview"></pre>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-sm btn-danger">Add to the model</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="moRun" tabindex="-1" aria-labelledby="moRunTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="moRunTitle">Run with FDS</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="moRunBody"></div>
+      <div class="modal-footer">
+        <span class="mo-hint me-auto" id="moRunNote"></span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Not now</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="moRunCheck">Check with FDS first</button>
+        <button type="button" class="btn btn-sm btn-danger" id="moRunStart">Start the run</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="moCases" tabindex="-1" aria-labelledby="moCasesTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="moCasesTitle">Open a case</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form class="mo-case-form" id="moCaseForm">
+        <input class="form-control form-control-sm" id="moCaseText" type="search" placeholder="Words in the name or the script, for example: sprinkler, HVAC" aria-label="Search">
+        <select class="form-select form-select-sm" id="moCaseGroup" aria-label="Collection"><option value="">All collections</option></select>
+        <button class="btn btn-sm btn-danger" type="submit">Search</button>
+      </form>
+      <div class="modal-body" id="moCaseList"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/vendor/three/three.min.js"></script>
+<script src="/static/vendor/three/OrbitControls.js"></script>
+<script src="/static/vendor/three/PointerLockControls.js"></script>
+<script src="/static/vendor/fds-viewer/fds-parser.js"></script>
+<script src="/static/vendor/fds-viewer/viewer.js"></script>
+<script src="/static/vendor/fds-viewer/fds-linter.js"></script>
+<script src="/static/js/model_doc.js"></script>
+<script src="/static/js/model.js"></script>
+<script src="/static/js/model_results.js"></script>
+<script src="/static/js/model_run.js"></script>
+<script src="/static/js/model_tools.js"></script>
+<script src="/static/js/model_clear.js"></script>
+{% endblock %}

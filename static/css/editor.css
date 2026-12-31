@@ -1,0 +1,76 @@
+/* Input editor. Colours come from the theme variables in style.css. */
+.ed-page { display: grid; grid-template-columns: minmax(22rem, 42%) 1fr; height: calc(100vh - 70px); }
+.ed-left, .ed-right { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ed-left { border-right: 1px solid var(--border-color); }
+.ed-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .4rem .6rem; border-bottom: 1px solid var(--border-color); background: var(--bg-card); }
+.ed-bar .btn-outline-secondary { color: var(--text-primary); border-color: var(--border-color); }
+.ed-bar .btn-outline-secondary:hover, .ed-bar .btn-outline-secondary.active { background: var(--bg-surface); }
+.ed-name { color: var(--text-secondary); font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14rem; }
+
+.ed-text { flex: 1; min-height: 0; display: flex; background: var(--bg-primary); }
+.ed-lines, #edText { font: 12.5px/1.5 'Cascadia Mono', Consolas, monospace; margin: 0; padding: .5rem 0; border: 0; }
+.ed-lines { width: 3.6rem; padding-right: .6rem; text-align: right; color: var(--text-secondary); overflow: hidden; user-select: none; flex: none; }
+#edText { flex: 1; min-width: 0; padding-left: .6rem; padding-right: .6rem; resize: none; outline: none; color: var(--text-primary); background: transparent; white-space: pre; overflow: auto; tab-size: 4; }
+#edText::selection { background: color-mix(in srgb, var(--accent-blue) 45%, transparent); }
+.ed-page.drop .ed-text { box-shadow: inset 0 0 0 2px var(--accent-blue); }
+
+.ed-messages { max-height: 32%; overflow-y: auto; border-top: 1px solid var(--border-color); background: var(--bg-card); font-size: .85rem; padding: .4rem .6rem; }
+.ed-messages p { margin: .15rem 0; overflow-wrap: anywhere; }
+.ed-messages .bad { color: var(--text-primary); border-left: 3px solid var(--accent-red); padding-left: .5rem; }
+.ed-messages .good { border-left: 3px solid #2f9e5b; padding-left: .5rem; }
+.ed-messages .note { color: var(--text-secondary); }
+.ed-messages button.line { background: none; border: 0; padding: 0 .4rem 0 0; color: var(--link-color); text-decoration: underline; }
+
+.ed-view { position: relative; flex: 1; min-height: 0; }
+#edCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+#edCanvas:active { cursor: grabbing; }
+#edAxes { position: absolute; left: .5rem; bottom: .5rem; pointer-events: none; }
+.ed-info { position: absolute; right: .75rem; bottom: .5rem; color: var(--text-secondary); font-size: .8rem; pointer-events: none; text-align: right; white-space: pre-line; }
+.ed-selected { position: absolute; top: .6rem; right: .6rem; width: 17rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: .4rem; padding: .6rem .75rem; font-size: .85rem; }
+.ed-selected h2 { font-size: .95rem; font-weight: 600; margin: 0 1.5rem .25rem 0; overflow-wrap: anywhere; }
+.ed-selected p { margin: 0 0 .4rem; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ed-selected .xb { display: grid; grid-template-columns: 1rem 1fr 1fr; gap: .3rem; align-items: center; margin-bottom: .5rem; }
+.ed-selected .btn-close { position: absolute; top: .6rem; right: .6rem; font-size: .7rem; }
+.ed-show { padding: .5rem .75rem; min-width: 15rem; }
+.ed-show label { display: block; padding: .15rem 0; font-size: .875rem; }
+.ed-cut { display: flex; align-items: center; gap: .4rem; font-size: .85rem; margin-left: auto; }
+.ed-cut select { width: 4.5rem; } .ed-cut .form-range { width: 9rem; }
+#edCutAt { min-width: 3.5rem; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .ed-page { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: calc(100vh - 60px); }
+  .ed-left { border-right: 0; border-bottom: 1px solid var(--border-color); }
+}
+
+.ed-case-form { display: flex; gap: .5rem; padding: .75rem 1rem 0; }
+.ed-case-form select { width: 15rem; }
+.modal-content { background: var(--bg-card); color: var(--text-primary); }
+.modal-body .note { color: var(--text-secondary); font-size: .85rem; margin: 0 0 .5rem; }
+.ed-case { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--border-color); color: var(--text-primary); padding: .4rem .25rem; font-size: .875rem; overflow-wrap: anywhere; }
+.ed-case:hover, .ed-case:focus-visible { background: var(--bg-surface); }
+.ed-case strong { font-weight: 600; } .ed-case span { display: block; color: var(--text-secondary); font-size: .8rem; }
+
+/* Runs page */
+.work { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.work h1 { font-size: 1.5rem; font-weight: 600; } .work h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.work .lead-in { color: var(--text-secondary); max-width: 46rem; }
+.run { border: 1px solid var(--border-color); border-radius: .4rem; background: var(--bg-card); padding: .9rem 1rem; margin-top: 1rem; }
+.run-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; }
+.run-head .state { font-size: .85rem; color: var(--text-secondary); }
+.run-head .state.failed { color: var(--accent-red); font-weight: 600; }
+.run-tools { margin-left: auto; display: flex; flex-wrap: wrap; gap: .4rem; }
+.run-tools .btn-outline-secondary { color: var(--text-primary); border-color: var(--border-color); }
+.run progress { width: 100%; height: .6rem; margin: .6rem 0 .2rem; accent-color: var(--accent-red); }
+.run p, .run li { font-size: .9rem; overflow-wrap: anywhere; } .run p { margin: .3rem 0; }
+.run .path { color: var(--text-secondary); font-size: .8rem; }
+.run h3 { font-size: .9rem; font-weight: 600; margin: .8rem 0 .2rem; }
+.run ul { margin: 0; padding-left: 1.2rem; } .run .likely { color: var(--text-secondary); }
+.run pre { font: 12px/1.5 'Cascadia Mono', Consolas, monospace; background: var(--bg-primary); color: var(--text-primary); padding: .5rem .7rem; border-radius: .3rem; white-space: pre-wrap; overflow-wrap: anywhere; margin: .2rem 0; }
+.watch { display: flex; gap: .5rem; margin-top: 1rem; }
+.wild { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .9rem 1rem; margin-top: 1.2rem; }
+.wild .wide { grid-column: 1 / -1; } .wild label { font-size: .875rem; } .wild small { color: var(--text-secondary); display: block; }
+
+/* what the watcher of the Runs page found */
+.run-alert { border: 1px solid #b45309; border-left-width: 4px; border-radius: .375rem; padding: .5rem .75rem; margin: .5rem 0; background: rgba(245, 158, 11, .12); }
+.run-alert ul { margin: .25rem 0 .5rem; padding-left: 1.25rem; }
+.run-alert .btn { margin-right: .5rem; }

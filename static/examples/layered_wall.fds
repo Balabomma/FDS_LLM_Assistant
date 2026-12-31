@@ -1,0 +1,43 @@
+&HEAD CHID='layered_wall', TITLE='Materials and a layered wall: plasterboard on mineral wool' /
+
+&MESH ID='Mesh', IJK=60,48,30, XB=0.0,6.0,-0.6,4.2,0.0,3.0 /
+
+&TIME T_END=300. /
+&MISC TMPA=20. /
+
+&REAC FUEL='PROPANE', SOOT_YIELD=0.02 /
+
+Thermal properties of the kind found in handbooks. They are example values: use measured ones for real work.
+&MATL ID='Plasterboard', DENSITY=800.,  CONDUCTIVITY=0.25, SPECIFIC_HEAT=1.1, EMISSIVITY=0.9 /
+&MATL ID='Mineral wool', DENSITY=60.,   CONDUCTIVITY=0.04, SPECIFIC_HEAT=0.9, EMISSIVITY=0.9 /
+&MATL ID='Concrete',     DENSITY=2300., CONDUCTIVITY=1.6,  SPECIFIC_HEAT=0.9, EMISSIVITY=0.9 /
+
+Layers are listed from the face that the gas sees towards the back.
+&SURF ID='Lined wall', MATL_ID(1,1)='Plasterboard', MATL_ID(2,1)='Mineral wool', MATL_ID(3,1)='Plasterboard',
+      THICKNESS(1:3)=0.0125,0.075,0.0125, BACKING='EXPOSED', COLOR='BEIGE' /
+&SURF ID='Slab', MATL_ID='Concrete', THICKNESS=0.2, BACKING='INSULATED', COLOR='GRAY 60' /
+&SURF ID='Burner', HRRPUA=600., TAU_Q=-30., COLOR='RED' /
+
+&OBST ID='Wall west',  XB=0.1,0.2,-0.1,3.7,0.0,2.6, SURF_ID='Lined wall' /
+&OBST ID='Wall east',  XB=4.6,4.7,-0.1,3.7,0.0,2.6, SURF_ID='Lined wall' /
+&OBST ID='Wall south', XB=0.2,4.6,-0.1,0.0,0.0,2.6, SURF_ID='Lined wall' /
+&OBST ID='Wall north', XB=0.2,4.6,3.6,3.7,0.0,2.6, SURF_ID='Lined wall' /
+&OBST ID='Ceiling',    XB=0.1,4.7,-0.1,3.7,2.6,2.8, SURF_ID='Slab', TRANSPARENCY=0.3 /
+&HOLE ID='Door', XB=4.59,4.81,1.4,2.4,0.0,2.0 /
+&VENT ID='Fire', XB=1.0,2.0,1.4,2.4,0.0,0.0, SURF_ID='Burner' /
+
+&VENT MB='XMAX', SURF_ID='OPEN' /
+&VENT MB='YMIN', SURF_ID='OPEN' /
+&VENT MB='YMAX', SURF_ID='OPEN' /
+&VENT MB='ZMAX', SURF_ID='OPEN' /
+
+Front and back of the north wall, and the temperature inside it.
+&DEVC ID='Wall front',  XYZ=1.55,3.6,1.95, QUANTITY='WALL TEMPERATURE', IOR=-2 /
+&DEVC ID='Wall back',   XYZ=1.55,3.6,1.95, QUANTITY='BACK WALL TEMPERATURE', IOR=-2 /
+&DEVC ID='Wall inside', XYZ=1.55,3.6,1.95, QUANTITY='INSIDE WALL TEMPERATURE', DEPTH=0.05, IOR=-2 /
+&DEVC ID='Ceiling temperature', XYZ=1.55,1.95,2.6, QUANTITY='WALL TEMPERATURE', IOR=-3 /
+
+&BNDF QUANTITY='WALL TEMPERATURE' /
+&SLCF PBY=1.9, QUANTITY='TEMPERATURE' /
+
+&TAIL /

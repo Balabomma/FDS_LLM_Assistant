@@ -1,0 +1,10 @@
+{"id": "u51", "question": "How do I make a door open 60 seconds after the start?", "must": ["REMOV|DEVC_ID|CTRL_ID|HOLE", "SETPOINT|TIME"]}
+{"id": "u52", "question": "What do I write to get the net heat flux on all walls as a coloured surface in Smokeview?", "must": ["BNDF", "NET HEAT FLUX|HEAT FLUX"]}
+{"id": "u53", "question": "How do I tell FDS the humidity of the air?", "must": ["HUMIDITY"]}
+{"id": "u54", "question": "Which parameter limits the time step?", "must": ["DT|CFL"]}
+{"id": "u55", "question": "How do I describe a fan whose flow falls as the pressure rises?", "must": ["MAX_FLOW|RAMP_ID", "MAX_PRESSURE|RAMP"]}
+{"id": "u56", "question": "How do I set the direction the wind comes from?", "must": ["DIRECTION", "WIND"]}
+{"id": "u57", "question": "How do I make a material burn away so that its obstruction disappears?", "must": ["BURN_AWAY"]}
+{"id": "u58", "question": "How do I give a wall that has ordinary room temperature air behind it?", "must": ["BACKING", "VOID|EXPOSED"]}
+{"id": "u59", "question": "What do I need for a run on several processors, one mesh each?", "must": ["MPI", "MESH"]}
+{"id": "u60", "question": "How do I track carbon monoxide from the fire?", "must": ["CO_YIELD"]}

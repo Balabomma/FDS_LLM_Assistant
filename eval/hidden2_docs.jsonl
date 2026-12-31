@@ -1,0 +1,10 @@
+{"id": "u71", "question": "How do I stop FDS from running on when a sprinkler activates?", "must": ["STOP|KILL", "CTRL|DEVC"]}
+{"id": "u72", "question": "What do I write to colour an obstruction blue and make it half see-through?", "must": ["COLOR|RGB", "TRANSPARENCY"]}
+{"id": "u73", "question": "How do I let a fire start only after 30 seconds?", "must": ["RAMP_Q|RAMP|DEVC_ID|T_IGN|TAU_Q"]}
+{"id": "u74", "question": "How do I measure the flow of air through a door?", "must": ["DEVC", "VOLUME FLOW|MASS FLOW|AREA INTEGRAL"]}
+{"id": "u75", "question": "How can I describe a wall of two layers, plaster on brick?", "must": ["MATL_ID", "THICKNESS"]}
+{"id": "u76", "question": "Which setting makes the ceiling reflect no heat, so a perfectly insulated wall?", "must": ["ADIABATIC"]}
+{"id": "u77", "question": "How do I cut the domain in half because the room is symmetric?", "must": ["MIRROR"]}
+{"id": "u78", "question": "How do I set how often device values are written to the file?", "must": ["DT_DEVC"]}
+{"id": "u79", "question": "How do I put many water droplets from a nozzle into the simulation?", "must": ["PART", "PROP"]}
+{"id": "u80", "question": "What does FDS use for the soot yield when I give nothing?", "must": ["SOOT_YIELD", "(?i)\\b0(\\.0*)?\\b|zero|no soot"]}

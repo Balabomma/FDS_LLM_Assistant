@@ -1,0 +1,49 @@
+&HEAD CHID='protection', TITLE='Sprinkler, detector and controls: a door that opens and an extract that starts' /
+
+&MESH ID='Mesh', IJK=60,48,30, XB=0.0,6.0,-0.6,4.2,0.0,3.0 /
+
+&TIME T_END=180. /
+&MISC TMPA=20. /
+&DUMP DT_DEVC=1. /
+
+&REAC FUEL='PROPANE', SOOT_YIELD=0.02 /
+
+&SURF ID='Burner', HRRPUA=600., TAU_Q=-30., COLOR='RED' /
+&SURF ID='Extract', VOLUME_FLOW=0.8, COLOR='GREEN' /
+
+The door leaf fills the opening that the hole cuts into the east wall. PERMIT_HOLE=.FALSE. keeps the hole from cutting
+the leaf away too, and such an obstruction is written before the wall it stands in. Its control starts true, so the
+leaf is there, and turns false 5 s after the detector: the door opens.
+&OBST ID='Door leaf', XB=4.6,4.8,1.4,2.4,0.0,2.0, SURF_ID='INERT', COLOR='BROWN', PERMIT_HOLE=.FALSE., CTRL_ID='Door opens' /
+&CTRL ID='Door opens', FUNCTION_TYPE='TIME_DELAY', INPUT_ID='Detector', DELAY=5., INITIAL_STATE=.TRUE. /
+
+&OBST ID='Wall west',  XB=0.0,0.2,-0.2,3.8,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Wall east',  XB=4.6,4.8,-0.2,3.8,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Wall south', XB=0.2,4.6,-0.2,0.0,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Wall north', XB=0.2,4.6,3.6,3.8,0.0,2.6, SURF_ID='INERT', COLOR='GRAY 70' /
+&OBST ID='Ceiling',    XB=0.0,4.8,-0.2,3.8,2.6,2.8, SURF_ID='INERT', COLOR='GRAY 70', TRANSPARENCY=0.3 /
+&HOLE ID='Door', XB=4.59,4.81,1.4,2.4,0.0,2.0 /
+&VENT ID='Fire', XB=1.0,2.0,1.4,2.4,0.0,0.0, SURF_ID='Burner' /
+
+The extract is on the west wall and starts 20 s after the detector.
+&VENT ID='Extract grille', XB=0.2,0.2,1.4,2.4,2.0,2.4, SURF_ID='Extract', CTRL_ID='Extract starts' /
+&CTRL ID='Extract starts', FUNCTION_TYPE='TIME_DELAY', INPUT_ID='Detector', DELAY=20. /
+
+&PROP ID='Smoke detector', QUANTITY='CHAMBER OBSCURATION', LENGTH=1.8, ACTIVATION_OBSCURATION=3.24 /
+&DEVC ID='Detector', XYZ=3.95,0.45,2.55, PROP_ID='Smoke detector' /
+
+The burner has a set heat release rate, so the water cools the gas but does not reduce the fire.
+&SPEC ID='WATER VAPOR' /
+&PART ID='Water drops', SPEC_ID='WATER VAPOR', DIAMETER=1000. /
+&PROP ID='Sprinkler head', QUANTITY='SPRINKLER LINK TEMPERATURE', RTI=100., ACTIVATION_TEMPERATURE=68.,
+      FLOW_RATE=80., PARTICLE_VELOCITY=10., SPRAY_ANGLE=30.,80., PART_ID='Water drops' /
+&DEVC ID='Sprinkler', XYZ=2.55,1.95,2.55, PROP_ID='Sprinkler head' /
+
+&VENT MB='XMAX', SURF_ID='OPEN' /
+&VENT MB='YMIN', SURF_ID='OPEN' /
+&VENT MB='YMAX', SURF_ID='OPEN' /
+&VENT MB='ZMAX', SURF_ID='OPEN' /
+
+&SLCF PBY=1.9, QUANTITY='TEMPERATURE', VECTOR=.TRUE. /
+
+&TAIL /

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+<head>
+    <link rel="icon" href="data:,">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}FDS LLM Assistant{% endblock %}</title>
+  {% block vendor_css %}
+  <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  {% endblock %}
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="/">
+        <i class="bi bi-fire text-danger"></i> FDS <span class="text-danger">LLM</span> Assistant
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">
+              <i class="bi bi-house-door"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/agent' %}active{% endif %}" href="/agent">
+              <i class="bi bi-chat-left-text"></i> Assistant
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/model' %}active{% endif %}" href="/model">
+              <i class="bi bi-box"></i> Model
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/floorplan' %}active{% endif %}" href="/floorplan">
+              <i class="bi bi-columns-gap"></i> Floor plan
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/editor' %}active{% endif %}" href="/editor">
+              <i class="bi bi-bounding-box"></i> Input editor
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/runs' %}active{% endif %}" href="/runs">
+              <i class="bi bi-activity"></i> Runs
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if request.path in ['/overview','/slices','/boundaries','/devices','/hrr','/plot3d','/smoke3d','/isosurfaces','/scene','/smokeview','/particles','/profiles','/performance'] %}active{% endif %}" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-graph-up"></i> Results
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item {% if request.path == '/overview' %}active{% endif %}" href="/overview"><i class="bi bi-info-circle"></i> Overview</a></li>
+              <li><a class="dropdown-item {% if request.path == '/slices' %}active{% endif %}" href="/slices"><i class="bi bi-layers"></i> Slices</a></li>
+              <li><a class="dropdown-item {% if request.path == '/boundaries' %}active{% endif %}" href="/boundaries"><i class="bi bi-bricks"></i> Boundaries</a></li>
+              <li><a class="dropdown-item {% if request.path == '/devices' %}active{% endif %}" href="/devices"><i class="bi bi-thermometer-half"></i> Devices</a></li>
+              <li><a class="dropdown-item {% if request.path == '/hrr' %}active{% endif %}" href="/hrr"><i class="bi bi-fire"></i> HRR</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item {% if request.path == '/plot3d' %}active{% endif %}" href="/plot3d"><i class="bi bi-grid-3x3-gap"></i> Plot3D volumes</a></li>
+              <li><a class="dropdown-item {% if request.path == '/smoke3d' %}active{% endif %}" href="/smoke3d"><i class="bi bi-cloud-haze2"></i> Smoke3D</a></li>
+              <li><a class="dropdown-item {% if request.path == '/isosurfaces' %}active{% endif %}" href="/isosurfaces"><i class="bi bi-diamond-half"></i> Isosurfaces</a></li>
+              <li><a class="dropdown-item {% if request.path == '/scene' %}active{% endif %}" href="/scene"><i class="bi bi-badge-3d"></i> 3D scene (GEOM, iso, particles)</a></li>
+              <li><a class="dropdown-item {% if request.path == '/smokeview' %}active{% endif %}" href="/smokeview" target="_blank" rel="noopener" title="Opens in a new tab"><i class="bi bi-play-btn"></i> Smokeview (3D playback) <i class="bi bi-box-arrow-up-right small"></i></a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item {% if request.path == '/particles' %}active{% endif %}" href="/particles"><i class="bi bi-droplet-half"></i> Particles</a></li>
+              <li><a class="dropdown-item {% if request.path == '/profiles' %}active{% endif %}" href="/profiles"><i class="bi bi-thermometer-sun"></i> Wall profiles (&amp;PROF)</a></li>
+              <li><a class="dropdown-item {% if request.path == '/performance' %}active{% endif %}" href="/performance"><i class="bi bi-speedometer2"></i> Performance (CPU, steps)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/guide' %}active{% endif %}" href="/guide">
+              <i class="bi bi-question-circle"></i> Help
+            </a>
+          </li>
+        </ul>
+        <!-- Theme Switcher -->
+        <div class="theme-switcher me-3" title="Switch theme">
+          <button class="theme-btn theme-btn-dark active" data-set-theme="dark" title="Dark theme">
+            <i class="bi bi-moon-fill"></i>
+          </button>
+          <button class="theme-btn theme-btn-light" data-set-theme="light" title="Light theme">
+            <i class="bi bi-sun-fill"></i>
+          </button>
+          <button class="theme-btn theme-btn-skyblue" data-set-theme="skyblue" title="Sky Blue theme">
+            <i class="bi bi-cloud-fill"></i>
+          </button>
+        </div>
+        <span class="navbar-text small" id="navSimStatus">
+          <span class="badge bg-secondary">No simulation</span>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Loading overlay -->
+  <div id="loadingOverlay" class="loading-overlay d-none">
+    <div class="text-center">
+      <div class="spinner-border text-danger mb-3" style="width:3rem;height:3rem;" role="status"></div>
+      <p class="text-light fs-5" id="loadingText">Loading...</p>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <main class="main-wrapper">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block vendor_js %}
+  <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  {% endblock %}
+  <!-- Theme Switcher Logic -->
+  <script>
+  (function() {
+    const THEME_KEY = 'fds_app_theme';
+
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', theme);
+      // Set Bootstrap's data-bs-theme for component styling
+      html.setAttribute('data-bs-theme', theme === 'light' ? 'light' : (theme === 'skyblue' ? 'light' : 'dark'));
+
+      // Update navbar classes
+      const nav = document.querySelector('.navbar');
+      if (nav) {
+        nav.classList.remove('navbar-dark', 'navbar-light');
+        if (theme === 'dark') {
+          nav.classList.add('navbar-dark');
+        } else {
+          nav.classList.add('navbar-light');
+        }
+      }
+
+      // Update active button
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-set-theme') === theme);
+      });
+
+      // Persist
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    // Apply saved theme on load
+    const saved = localStorage.getItem(THEME_KEY) || 'dark';
+    applyTheme(saved);
+
+    // Bind buttons
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          applyTheme(this.getAttribute('data-set-theme'));
+        });
+      });
+      // Re-apply on DOM ready to ensure buttons are marked
+      applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    });
+  })();
+  </script>
+  <script src="/static/js/viewer.js"></script>
+  <script src="/static/js/extra.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+

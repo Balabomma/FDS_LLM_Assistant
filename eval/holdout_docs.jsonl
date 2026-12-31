@@ -1,0 +1,18 @@
+{"id": "k01", "question": "How do I make a door disappear at the moment a heat detector trips?", "must": ["DEVC_ID"]}
+{"id": "k02", "question": "My tunnel slopes by 5 percent. How do I tell FDS without tilting the geometry?", "must": ["GVEC"]}
+{"id": "k03", "question": "Where do I set how moist the ambient air is?", "must": ["HUMIDITY"]}
+{"id": "k04", "question": "How can I switch off thermal radiation completely?", "must": ["RADIATION[`*]*\\s*(?:=|parameter to|to)\\s*[`*]*\\.?F"]}
+{"id": "k05", "question": "How do I raise the number of directions used by the radiation solver?", "must": ["NUMBER_RADIATION_ANGLES"]}
+{"id": "k06", "question": "How do I continue a simulation that was interrupted?", "must": ["RESTART\\s*=\\s*\\.?T"]}
+{"id": "k07", "question": "How do I let a surface start to burn once it reaches 300 \u00b0C?", "must": ["IGNITION_TEMPERATURE"]}
+{"id": "k08", "question": "How do I let heat pass through a wall into the room behind it?", "must": ["BACKING|EXPOSED"]}
+{"id": "k09", "question": "How do I make an object vanish when its fuel is used up?", "must": ["BURN_AWAY"]}
+{"id": "k10", "question": "How do I refine the cells near the floor within one mesh?", "must": ["TRN[XYZ]"]}
+{"id": "k11", "question": "How do I let the wind blow over the domain with an atmospheric profile?", "must": ["&?WIND\\b"]}
+{"id": "k12", "question": "How can I model half of a symmetrical room only?", "must": ["MIRROR"]}
+{"id": "k13", "question": "How do I account for small gaps through which a closed compartment loses pressure?", "must": ["LEAK"]}
+{"id": "k14", "question": "How do I specify the size of water droplets?", "must": ["DIAMETER"]}
+{"id": "k15", "question": "How do I output how far people can see through the smoke?", "must": ["VISIBILITY"]}
+{"id": "k16", "question": "How do I let a device switch back once the temperature drops again?", "must": ["LATCH"]}
+{"id": "k17", "question": "How can I give every obstruction and wall that has no surface assigned my own surface?", "must": ["DEFAULT\\s*=\\s*\\.?T"]}
+{"id": "k18", "question": "How do I group many similar obstructions in a regular pattern with a single line?", "must": ["MULT"]}

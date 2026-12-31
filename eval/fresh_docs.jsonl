@@ -1,0 +1,10 @@
+{"id": "x01", "question": "How do I make the floor of my room burn with a heat release rate that follows a table of time and value?", "must": ["RAMP_Q"]}
+{"id": "x02", "question": "What do I write to save the temperature in a vertical plane through the room?", "must": ["SLCF", "PBX|PBY|XB"]}
+{"id": "x03", "question": "Which line sets how long the simulation lasts?", "must": ["TIME", "T_END"]}
+{"id": "x04", "question": "How do I switch the simulation to very large eddy mode?", "must": ["VLES", "SIMULATION_MODE"]}
+{"id": "x05", "question": "How do I record the visibility at head height?", "must": ["VISIBILITY", "DEVC|SLCF"]}
+{"id": "x06", "question": "I want to restart a stopped calculation. Which parameter do I set?", "must": ["RESTART"]}
+{"id": "x07", "question": "How can I cut an opening in a wall made of an obstruction?", "must": ["HOLE"]}
+{"id": "x08", "question": "How do I set the share of energy the fire gives off as radiation?", "must": ["RADIATIVE_FRACTION"]}
+{"id": "x09", "question": "Which parameter sets the wind speed in the atmosphere?", "must": ["WIND", "SPEED"]}
+{"id": "x10", "question": "How do I copy a mesh several times next to each other?", "must": ["MULT"]}

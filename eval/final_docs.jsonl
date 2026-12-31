@@ -1,0 +1,12 @@
+{"id": "u01", "question": "My run was stopped after two days. How do I let it go on from where it was?", "must": ["RESTART"]}
+{"id": "u02", "question": "Where do I set which share of the fire's energy is emitted as radiation?", "must": ["RADIATIVE_FRACTION"]}
+{"id": "u03", "question": "How do I make a fire start at a point and creep outwards over the fuel?", "must": ["SPREAD_RATE"]}
+{"id": "u04", "question": "My slice files are huge. How do I have them written less often?", "must": ["DT_SLCF"]}
+{"id": "u05", "question": "How do I let heat pass through a partition into the room behind it?", "must": ["EXPOSED"]}
+{"id": "u06", "question": "How do I copy one obstruction ten times at equal spacing?", "must": ["MULT"]}
+{"id": "u07", "question": "Which input raises the number of directions used by the radiation solver?", "must": ["NUMBER_RADIATION_ANGLES"]}
+{"id": "u08", "question": "How do I make the velocities match better where two meshes meet?", "must": ["VELOCITY_TOLERANCE|MAX_PRESSURE_ITERATIONS"]}
+{"id": "u09", "question": "How do I keep the time step from ever changing?", "must": ["LOCK_TIME_STEP"]}
+{"id": "u10", "question": "How do I record when a sprinkler goes off as a time-dependent output?", "must": ["DEVC"]}
+{"id": "u11", "question": "How do I get the average gas temperature over a volume?", "must": ["'(VOLUME )?MEAN'"]}
+{"id": "u12", "question": "How do I say that a wall loses no heat at its back?", "must": ["INSULATED"]}

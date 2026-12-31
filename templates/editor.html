@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Input editor — FDS LLM Assistant{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/editor.css">{% endblock %}
+
+{% block content %}
+<div class="ed-page" id="edPage">
+  <section class="ed-left" aria-label="Script">
+    <div class="ed-bar">
+      <input type="file" id="edFile" accept=".fds,.txt,.data" hidden>
+      <button class="btn btn-sm btn-outline-secondary" id="edOpen" type="button"><i class="bi bi-folder2-open"></i> Open</button>
+      <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#edCases" title="FDS verification and validation cases, and your own"><i class="bi bi-collection"></i> Cases</button>
+      <button class="btn btn-sm btn-outline-secondary" id="edSave" type="button" title="Download the script as a file"><i class="bi bi-download"></i> Save</button>
+      <span class="ed-name" id="edName"></span>
+      <button class="btn btn-sm btn-outline-secondary ms-auto" id="edCheck" type="button" title="FDS reads the script and stops before the simulation"><i class="bi bi-check2-circle"></i> Check with FDS</button>
+      <button class="btn btn-sm btn-outline-secondary" id="edRun" type="button" title="Run the whole simulation on this computer; you confirm first"><i class="bi bi-play-fill"></i> Run</button>
+      <button class="btn btn-sm btn-danger" id="edAsk" type="button"><i class="bi bi-chat-left-text"></i> Debug with assistant</button>
+    </div>
+    <div class="ed-text">
+      <pre class="ed-lines" id="edLines" aria-hidden="true"></pre>
+      <textarea id="edText" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="FDS script" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" placeholder="Open an .fds file, drop one here, or paste a script"></textarea>
+    </div>
+    <div class="ed-messages" id="edMessages" role="status" aria-live="polite"></div>
+  </section>
+  <section class="ed-right" aria-label="Geometry">
+    <div class="ed-bar">
+      <div class="btn-group btn-group-sm" role="group" aria-label="View">
+        <button class="btn btn-outline-secondary" type="button" data-view="3d">3D</button>
+        <button class="btn btn-outline-secondary" type="button" data-view="top">Top</button>
+        <button class="btn btn-outline-secondary" type="button" data-view="front">Front</button>
+        <button class="btn btn-outline-secondary" type="button" data-view="side">Side</button>
+      </div>
+      <div class="dropdown">
+        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">Show</button>
+        <div class="dropdown-menu ed-show">
+          <label><input type="checkbox" data-show="OBST" checked> Obstructions</label>
+          <label><input type="checkbox" data-show="VENT" checked> Vents</label>
+          <label><input type="checkbox" data-show="DEVC" checked> Devices</label>
+          <label><input type="checkbox" data-show="GEOM" checked> GEOM</label>
+          <label><input type="checkbox" data-show="HOLE"> Holes</label>
+          <label><input type="checkbox" data-show="MESH" checked> Mesh outlines</label>
+          <label><input type="checkbox" data-show="CELLS"> Cells on the mesh floor</label>
+          <label><input type="checkbox" data-show="WALLS"> Outer walls facing you</label>
+          <label><input type="checkbox" data-show="GLASS"> See-through obstructions</label>
+          <label><input type="checkbox" data-show="DIFF" checked> Mark changes since opening</label>
+        </div>
+      </div>
+      <label class="ed-cut">Cut
+        <select class="form-select form-select-sm" id="edCutAxis" aria-label="Cut direction"><option value="">off</option><option value="0">x</option><option value="1">y</option><option value="2">z</option></select>
+        <input type="range" class="form-range" id="edCut" min="0" max="1000" value="1000" disabled aria-label="Cut position">
+        <span id="edCutAt"></span>
+      </label>
+    </div>
+    <div class="ed-view" id="edView">
+      <canvas id="edCanvas" tabindex="0" aria-label="3D geometry"></canvas>
+      <canvas id="edAxes" width="90" height="90"></canvas>
+      <div class="ed-info" id="edInfo"></div>
+      <form class="ed-selected d-none" id="edSelected"></form>
+    </div>
+  </section>
+</div>
+
+<div class="modal fade" id="edCases" tabindex="-1" aria-labelledby="edCasesTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="edCasesTitle">Open a case</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form class="ed-case-form" id="edCaseForm">
+        <input class="form-control form-control-sm" id="edCaseText" type="search" placeholder="Words in the name or the script, for example: sprinkler, HVAC, LEVEL_SET_MODE" aria-label="Search">
+        <select class="form-select form-select-sm" id="edCaseGroup" aria-label="Collection"><option value="">All collections</option></select>
+        <button class="btn btn-sm btn-danger" type="submit">Search</button>
+      </form>
+      <div class="modal-body" id="edCaseList"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/geometry_view.js"></script><script src="/static/js/editor.js"></script>{% endblock %}

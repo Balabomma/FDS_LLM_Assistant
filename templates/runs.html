@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Runs — FDS LLM Assistant{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/editor.css">{% endblock %}
+
+{% block content %}
+<div class="work">
+  <h1>Runs</h1>
+  <p class="lead-in">Start a run from the input editor. To follow or debug a run started elsewhere, give its folder or one of its files. It is only read.</p>
+  <form class="watch" id="runWatch">
+    <input class="form-control form-control-sm" id="runPath" placeholder="Folder, .smv, .out or .fds file of a run" aria-label="Path of a run" spellcheck="false">
+    <button class="btn btn-sm btn-danger" type="submit">Read</button>
+  </form>
+  <div class="form-check form-switch small mt-2">
+    <input class="form-check-input" type="checkbox" id="runGuard" checked>
+    <label class="form-check-label" for="runGuard">Watch the running simulations: read their files every minute and say here, and in a notification of the browser, when something is wrong or a run ends. Needs this page open in a tab.</label>
+  </div>
+  <p class="small text-secondary mb-0" id="runGuardNote" role="status"></p>
+  <div id="runOutside" class="mt-1"></div>
+  <div id="runOther"></div>
+  <div id="runList" aria-live="polite"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/runs.js"></script>{% endblock %}

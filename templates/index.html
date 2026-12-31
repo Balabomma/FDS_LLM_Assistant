@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Home — FDS LLM Assistant{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Ask the assistant -->
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="home-title">FDS LLM Assistant</h1>
+      <p class="text-secondary">Ask about FDS, have an input file written and checked, or question the results of a case. Attach an input file to have it debugged; to see its geometry in 3D, open it in the input editor. Runs on this computer.</p>
+      <form id="homeAsk" class="home-ask">
+        <label class="visually-hidden" for="homeQuestion">Question</label>
+        <textarea id="homeQuestion" class="form-control" rows="3" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" placeholder="Enter sends, Shift+Enter starts a new line" autofocus></textarea>
+        <input type="file" id="homeFile" accept=".fds,.txt,.data" hidden>
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-secondary" id="homeAttach" type="button" title="Attach an FDS input file to your question"><i class="bi bi-paperclip"></i> Attach .fds</button>
+          <button class="btn btn-danger" type="submit">Ask</button>
+        </div>
+      </form>
+      <p class="small text-secondary mt-1 mb-0 d-none" id="homeFileNote" role="status"></p>
+      <p class="small mt-1 mb-0"><a class="text-secondary" href="/editor?open">Open a .fds file in the input editor instead</a></p>
+      <div class="home-examples" id="homeExamples">
+        <button type="button" class="btn btn-sm btn-outline-secondary">Write an input file for a 4 m x 3 m x 2.4 m bedroom with an open door and a 300 kW fire</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary">How do I set the soot yield in FDS?</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary">What was the peak HRR and when did it occur?</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load simulation card -->
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card bg-dark border-secondary">
+        <div class="card-header bg-dark border-secondary">
+          <h2 class="h6 mb-0"><i class="bi bi-folder2-open"></i> Load a case</h2>
+        </div>
+        <div class="card-body">
+          <div class="input-group input-group-lg mb-2">
+            <span class="input-group-text bg-dark border-secondary"><i class="bi bi-folder"></i></span>
+            <input type="text" id="simPath" class="form-control bg-dark border-secondary text-light"
+                   placeholder="/path/to/fds/output/directory"
+                   value="">
+            <button class="btn btn-outline-secondary" onclick="openBrowseModal()" title="Browse folders">
+              <i class="bi bi-folder-symlink"></i>
+            </button>
+            <button class="btn btn-danger" id="loadBtn" onclick="loadSimulation()">
+              <i class="bi bi-lightning-charge-fill"></i> Load
+            </button>
+          </div>
+          <small class="text-secondary">Paste the folder FDS wrote its output to (or its <code>CHID.smv</code>; quotes from "Copy as path" are fine), or <a href="#" onclick="openBrowseModal(); return false;" class="text-info">browse folders</a>. A parent folder works too: its cases are listed.</small>
+          <div id="loadError" class="alert alert-danger small mt-3 mb-0 d-none" role="alert"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DIRECTORY BROWSER MODAL ═══ -->
+<div class="modal fade" id="browseModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content bg-dark border-secondary">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title"><i class="bi bi-folder-symlink"></i> Browse Folders</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group mb-3">
+          <span class="input-group-text bg-dark border-secondary"><i class="bi bi-geo-alt"></i></span>
+          <input type="text" id="browsePath" class="form-control bg-dark border-secondary text-light" placeholder="/" onkeydown="if(event.key==='Enter')browseTo(this.value)">
+          <button class="btn btn-outline-info" onclick="browseTo(document.getElementById('browsePath').value)">Go</button>
+        </div>
+        <div class="d-flex gap-2 mb-3">
+          <button class="btn btn-outline-secondary btn-sm" onclick="browseUp()"><i class="bi bi-arrow-up"></i> Up</button>
+          <span id="browseSmvBadge" class="badge bg-secondary align-self-center d-none"><i class="bi bi-check-circle"></i> .smv found</span>
+        </div>
+        <div id="browseDirList" class="list-group list-group-flush" style="max-height:400px; overflow-y:auto;">
+          <small class="text-secondary">Click Go or type a path.</small>
+        </div>
+      </div>
+      <div class="modal-footer border-secondary">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success" id="browseSelectBtn" onclick="browseSelect()">
+          <i class="bi bi-check-lg"></i> Select This Folder
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('simPath').addEventListener('keydown', e => {
+  if (e.key === 'Enter') loadSimulation();
+});
+(function () {
+  const form = document.getElementById('homeAsk'), q = document.getElementById('homeQuestion');
+  const pick = document.getElementById('homeFile'), note = document.getElementById('homeFileNote');
+  const LONG = 10000;           // as on the assistant page: a longer file goes to the input editor, which checks it
+  let file = null;
+  function attach(f, message) {
+    file = f;
+    note.classList.toggle('d-none', !f && !message);
+    note.replaceChildren(f ? 'Attached: ' + f.name : (message || ''));
+    if (!f) return;
+    const drop = document.createElement('button');
+    drop.type = 'button'; drop.className = 'btn btn-sm btn-link p-0 ms-2'; drop.textContent = 'Remove';
+    drop.onclick = () => attach(null);
+    note.append(drop);
+  }
+  document.getElementById('homeAttach').addEventListener('click', () => pick.click());
+  pick.addEventListener('change', async e => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    const text = (await f.text()).replace(/\r\n/g, '\n');
+    if (!/^\s*&\w+/m.test(text)) { attach(null, f.name + ' has no FDS records.'); return; }
+    sessionStorage.setItem('fds_editor', JSON.stringify({ name: f.name, text, base: text }));
+    if (text.length > LONG) { location.href = '/editor'; return; }
+    attach({ name: f.name, text });
+    q.focus();
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = q.value.trim() || (file ? 'Check this input file and say what is wrong with it.' : '');
+    if (!text) { q.focus(); return; }
+    if (file) sessionStorage.setItem('fds_agent_file', JSON.stringify(file));
+    sessionStorage.setItem('fds_agent_ask', text);   // the assistant page sends it
+    location.href = '/agent';
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
+  document.getElementById('homeExamples').addEventListener('click', e => {
+    if (e.target.tagName === 'BUTTON') { q.value = e.target.textContent; q.focus(); }
+  });
+})();
+</script>
+{% endblock %}
