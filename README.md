@@ -1009,5 +1009,5 @@ The app is released under the MIT License (see `LICENSE`). fdsreader is a separa
 
 ## Author
 
-Sai Pavan Balabomma, University of Central Lancashire (UCLan). Issues and suggestions:
+Sai Pavan Balabomma, University of Lancashire (UCLan). Issues and suggestions:
 <https://github.com/Balabomma/FDS_LLM_Assistant/issues>.
