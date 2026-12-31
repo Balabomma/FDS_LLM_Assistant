@@ -7,6 +7,7 @@ from collections import Counter
 import argparse
 import difflib
 import json
+import math
 import re
 import sys
 import time
@@ -1113,6 +1114,11 @@ def _beside(middle: list[float], sides: list[float], solids: list[list[float]], 
     return min(free, key=lambda m: abs(m[0] - middle[0]) + abs(m[1] - middle[1]), default=middle)
 
 
+# words that do ask for a fire as large as the floor
+_WHOLE_FLOOR = re.compile(r"\b(?:whole|entire|full|all (?:of )?the)\s+floor\b|\bfloor\s+(?:is|as)\s+(?:the\s+|a\s+)?(?:fire|burner)|\bwall[- ]to[- ]wall\b|\bpool\b[^.;\n]{0,40}\bcover", re.I)
+BURNER_KW_M2 = 1000.0           # a burner whose size nobody gave is 1 m x 1 m, or larger so that it stays under this
+
+
 def mismatches(wanted: dict, found: dict) -> list[str]:
     """Differences between the request and the values worked out from the file.
 
@@ -1161,6 +1167,21 @@ def mismatches(wanted: dict, found: dict) -> list[str]:
             pairs = [_place((mesh[2 * a] + mesh[2 * a + 1] - sides[a]) / 2, sides[a], mesh[2 * a], mesh[2 * a + 1], cell[a]) for a in (0, 1)]
             fix = f", for example {_vent([*pairs, [mesh[4], mesh[4]]], 'FIRE')}"
         out.append(f"the burner is an OBST without volume: remove this OBST and use a VENT on the floor{fix}")
+    # a fire given only by its power, written over the whole floor: a room does not burn from wall to wall at 25 kW/m2
+    if kw and not sides and mesh and cell and len(fires) == 1 and not wanted.get("fire_whole_floor") and not wanted.get("predicted_fire"):
+        v = fires[0]
+        if "obst_m" not in v and v["plane"] == f"z={mesh[4]:g}" and "x_m" in v and all(
+                abs(v[k][0] - mesh[2 * a]) < 1e-6 and abs(v[k][1] - mesh[2 * a + 1]) < 1e-6 for a, k in enumerate(("x_m", "y_m"))):
+            side = max(1.0, math.sqrt(kw / BURNER_KW_M2))
+            pairs = []
+            for a in (0, 1):
+                s = min(mesh[2 * a + 1] - mesh[2 * a], math.ceil(side / cell[a] - 1e-9) * cell[a])
+                pairs.append(_place((mesh[2 * a] + mesh[2 * a + 1] - s) / 2, s, mesh[2 * a], mesh[2 * a + 1], cell[a]))
+            area = (pairs[0][1] - pairs[0][0]) * (pairs[1][1] - pairs[1][0])
+            if area < 0.5 * (mesh[1] - mesh[0]) * (mesh[3] - mesh[2]):
+                out.append(f"the VENT with XB={xb([*v['x_m'], *v['y_m'], mesh[4], mesh[4]])} has the wrong size, the request gives the fire no size and this covers the whole floor; "
+                           f"a burner of {pairs[0][1] - pairs[0][0]:g} m x {pairs[1][1] - pairs[1][0]:g} m in the middle is assumed: "
+                           f"write XB={xb([*pairs[0], *pairs[1], mesh[4], mesh[4]])} and HRRPUA={round(kw / area, 2):g} on SURF {v['surface']}")
     # with pyrolysis the raised object burns by itself, and the prescribed fire is what ignites it
     high = None if wanted.get("predicted_fire") or wanted.get("ignition_C") else wanted.get("fire_height_m")
     if high and mesh and fires and high < mesh[5] - mesh[4] and not found.get("hanging_fire"):
@@ -2822,6 +2843,8 @@ class Agent:
                 out[key] = v
         if (sides := fire_size_said(question)) and sorted(out.get("burner_sides_m") or []) != sorted(sides):
             out["burner_sides_m"] = sides           # the size that the words tie to the fire, whatever the model listed
+        if _WHOLE_FLOOR.search(question):
+            out["fire_whole_floor"] = True
         for m in out.get("materials") or []:        # the height of an object of that material is not the thickness of a layer
             if m.get("thickness_m") and not thickness_said(question, m["thickness_m"]):
                 m["thickness_m"] = None

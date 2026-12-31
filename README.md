@@ -126,9 +126,14 @@ Needs Python 3.12+ and Git already installed. The installer clones the repositor
 virtual environment `venv` in it, installs the dependencies of the viewers and the assistant, and writes `config.toml` with
 the FDS found on your computer.
 
-**Windows (Command Prompt or PowerShell):**
+**Windows, Command Prompt:**
 ```cmd
 curl -fsSL https://raw.githubusercontent.com/Balabomma/FDS_LLM_Assistant/main/install.bat -o install.bat && install.bat
+```
+
+**Windows, PowerShell:**
+```powershell
+curl.exe -fsSL https://raw.githubusercontent.com/Balabomma/FDS_LLM_Assistant/main/install.bat -o install.bat; cmd /c install.bat
 ```
 
 **Linux / macOS:**

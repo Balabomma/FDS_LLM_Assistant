@@ -31,7 +31,7 @@ def test_sources_added_by_the_program_do_not_count():
     assert grading.grade_docs(item, "See the guide [doc:1].\n\nSources:\n- [doc:1] MISC: TMPA") == ["lacks TMPA"]
 
 
-@pytest.mark.skipif(not (load_config().index_dir / "chunks.jsonl").is_file() and not load_config().index_dir.is_dir(), reason="no index")
+@pytest.mark.skipif(not (load_config().index_dir / "chunks.jsonl").is_file(), reason="the search index is not built: python -m fds_agent.ingest")
 def test_evidence_is_in_the_cited_section():
     from fds_agent.retrieval import Retriever
     chunks = Retriever(load_config()).chunks

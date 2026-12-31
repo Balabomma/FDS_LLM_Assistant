@@ -1,7 +1,7 @@
 """Floor plans from PDFs and pictures."""
 import pytest
 
-pymupdf = pytest.importorskip("pymupdf")
+import pdfmake as pymupdf         # the tests' own small writer of PDF files, with the few calls of PyMuPDF that they use
 from fds_agent.pdfplan import read_plan
 from fds_agent.tools import ToolError
 
@@ -212,7 +212,7 @@ def test_the_answer_of_a_vision_model_is_checked_before_it_is_used():
 
 
 def test_both_readers_of_pdf_give_the_same_plan_also_on_a_turned_page():
-    pytest.importorskip("pypdfium2")
+    pytest.importorskip("pymupdf")          # the reader of second choice, compared where it is installed
     from fds_agent import pdfplan, pdfread
     doc = pymupdf.open()
     page = doc.new_page(width=297 * MM, height=210 * MM)

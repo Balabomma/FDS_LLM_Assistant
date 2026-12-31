@@ -336,7 +336,7 @@ def test_the_floor_plan_page_opens_and_asks_nothing_of_the_network(client):
 
 def test_a_plan_is_read_from_what_the_browser_sends(client):
     import base64
-    pymupdf = pytest.importorskip("pymupdf")
+    import pdfmake as pymupdf
     doc = pymupdf.open()
     page = doc.new_page(width=600, height=400)
     for box in ((100, 100, 400, 106), (100, 294, 400, 300), (100, 106, 106, 294), (394, 106, 400, 294)):

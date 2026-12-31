@@ -112,3 +112,9 @@ above the 279 to 284 of the five runs before. Four more of its input files pass 
 above were written for requests of that kind, so part of the gain is real; but the same questions were used to write
 those rules, and one or two questions move between runs of the same code, so the figure is optimistic for requests the
 assistant has not seen. 23 of its 25 misses are the same questions as in the run before.
+
+After that run one rule was added, found by installing the repository afresh: a fire given only by its power is not
+written over the whole floor (a burner of 1 m x 1 m in the middle is assumed and shown). The 140 requests for input
+files were run again with it: 140 for `qwen3-coder:30b`; 127 for `qwen3:8b`, against 129 in the run above. The rule did
+not take part in any of the light model's misses; three requests changed from pass to miss and two the other way, which is
+what the same code gives from run to run. The guides and results questions were not run again, as the rule cannot touch them.

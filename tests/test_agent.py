@@ -1371,3 +1371,18 @@ def test_a_thing_written_to_begin_at_its_own_height_is_set_on_the_floor():
     assert raised(before, text, "Add a cupboard 1.2 m x 0.8 m, 0.75 m high, hanging on the wall above the desk.") == []
     on_top = before.replace("&TAIL /", "&OBST XB=2,3,0,0.9,0.5,1.0 /\n&TAIL /")
     assert raised(before, on_top, "Add a box 1 m x 0.9 m, 0.5 m high.") == []           # it stands on the thing below it
+
+
+def test_a_fire_given_only_by_its_power_is_not_written_over_the_whole_floor():
+    from fds_agent.agent import mismatches
+    from fds_agent.correct import correct
+    text = ("&HEAD CHID='room' /\n&MESH IJK=40,30,24, XB=0,4,0,3,0,2.4 /\n&TIME T_END=60. /\n&REAC FUEL='PROPANE' /\n"
+            "&SURF ID='FIRE', HRRPUA=25 /\n&VENT XB=0,4,0,3,0,0, SURF_ID='FIRE' /\n&TAIL /\n")
+    found = contents(scan(text), full=True)
+    said = mismatches({"fire_kW": 300.0}, found)
+    assert len(said) == 1 and "write XB=1.5,2.5,1,2,0,0 and HRRPUA=300 on SURF FIRE" in said[0]
+    new = correct(text, said, {"fire_kW": 300.0})
+    assert "&VENT XB=1.5,2.5,1,2,0,0, SURF_ID='FIRE' /" in new and "HRRPUA=300" in new
+    assert mismatches({"fire_kW": 300.0, "fire_whole_floor": True}, found) == []           # asked for in those words
+    assert mismatches({"fire_kW": 300.0, "burner_sides_m": [4, 3]}, found) == []            # its size was given
+    assert mismatches({"fire_kW": 300.0}, contents(scan(new), full=True)) == []

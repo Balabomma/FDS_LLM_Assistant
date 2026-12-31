@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FDS LLM Assistant — One-line installer for Linux / macOS
+# FDS LLM Assistant - One-line installer for Linux / macOS
 # Usage: curl -fsSL https://raw.githubusercontent.com/Balabomma/FDS_LLM_Assistant/main/install.sh | bash
 set -e
 
@@ -7,7 +7,7 @@ REPO="https://github.com/Balabomma/FDS_LLM_Assistant.git"
 INSTALL_DIR="FDS_LLM_Assistant"
 
 echo "========================================="
-echo "  FDS LLM Assistant — Installer"
+echo "  FDS LLM Assistant - Installer"
 echo "========================================="
 
 # Check for Python 3
@@ -40,6 +40,7 @@ else
     git clone "$REPO" "$INSTALL_DIR"
     cd "$INSTALL_DIR"
 fi
+[ -f requirements.txt ] || { echo "ERROR: this folder is not a copy of the repository."; exit 1; }
 
 # Create virtual environment
 echo "Creating virtual environment..."
